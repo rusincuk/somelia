@@ -13,7 +13,6 @@
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/mobile-nav.js"></script>
 </head>
 <body>
 
@@ -98,11 +97,26 @@
   <!-- ================= MAIN CONTENT ================= -->
   <main id="main-content">
 
-    <section class="page-header-banner">
-      <div class="container">
-        <span class="section-eyebrow">ВАША ОСОБИСТА КОЛЕКЦІЯ</span>
+    <section class="favorites-hero-banner">
+      <div class="container" style="position:relative; z-index:1;">
+        <span class="favorites-hero-eyebrow">ВАША ОСОБИСТА КОЛЕКЦІЯ</span>
         <h1 class="page-header-title">Збережені пари та сири</h1>
         <p class="page-header-subtitle">Зберігайте улюблені крафтові сири, вина та готові пари з рейтингом Match Score без обов'язкової реєстрації на сайті.</p>
+
+        <div class="favorites-stats-bar">
+          <span class="favorites-stat-pill">
+            <span class="favorites-stat-dot" aria-hidden="true"></span>
+            <span id="favorites-hero-count">Збережено позицій: 3</span>
+          </span>
+          <span class="favorites-stat-pill">
+            <span class="favorites-stat-dot" aria-hidden="true"></span>
+            <span>Найкращий збіг: 98%</span>
+          </span>
+          <span class="favorites-stat-pill">
+            <span class="favorites-stat-dot" aria-hidden="true"></span>
+            <span>Українські теруари</span>
+          </span>
+        </div>
       </div>
     </section>
 
@@ -110,17 +124,17 @@
       <div class="container">
         
         <!-- Filter Tabs -->
-        <div class="filter-chips-row" style="margin-bottom: var(--spacing-2xl);">
-          <button class="chip active">Всі збережені (3)</button>
-          <button class="chip">Готові пари (2)</button>
-          <button class="chip">Сири (1)</button>
+        <div id="favorites-filters" class="filter-chips-row" style="margin-bottom: var(--spacing-2xl);">
+          <button type="button" class="chip active" data-filter="all">Всі збережені (3)</button>
+          <button type="button" class="chip" data-filter="pair">Готові пари (2)</button>
+          <button type="button" class="chip" data-filter="cheese">Сири (1)</button>
         </div>
 
         <!-- Cards Grid -->
-        <div class="cards-grid cards-grid-3">
+        <div id="favorites-grid" class="cards-grid cards-grid-3">
           
           <!-- Fav 1: Pair -->
-          <article class="pair-card">
+          <article class="pair-card" data-category="pair">
             <div class="pair-card-img-wrap">
               <img src="assets/images/pairing_1.png" alt="Брі де Мо та Шардоне" class="pair-card-img">
               <span class="match-badge">98% збіг</span>
@@ -134,13 +148,13 @@
               <p class="pair-card-desc">Масляниста вершковість сиру ідеально збалансована свіжою кислотністю та яблучними нотами витриманого білого.</p>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
                 <a href="pairing-result.html" class="btn btn-card-details" style="margin:0;">Деталі пари →</a>
-                <button type="button" style="color:#A04040; font-size:0.8rem; cursor:pointer;" title="Видалити з обраних">✕ Видалити</button>
+                <button type="button" class="btn-remove-fav" style="color:#A04040; font-size:0.8rem; cursor:pointer; background:none; border:none;" title="Видалити з обраних">✕ Видалити</button>
               </div>
             </div>
           </article>
 
           <!-- Fav 2: Pair -->
-          <article class="pair-card">
+          <article class="pair-card" data-category="pair">
             <div class="pair-card-img-wrap">
               <img src="assets/images/cheese_hutsul.png" alt="Гуцульський овечий та Одеський Чорний" class="pair-card-img">
               <span class="match-badge">96% збіг</span>
@@ -154,13 +168,13 @@
               <p class="pair-card-desc">Таніни червоного вина зрізають жирність сиру, а пряно-горіхові ноти розкривають багатство дубової витримки.</p>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
                 <a href="pairing-result.html" class="btn btn-card-details" style="margin:0;">Деталі пари →</a>
-                <button type="button" style="color:#A04040; font-size:0.8rem; cursor:pointer;" title="Видалити з обраних">✕ Видалити</button>
+                <button type="button" class="btn-remove-fav" style="color:#A04040; font-size:0.8rem; cursor:pointer; background:none; border:none;" title="Видалити з обраних">✕ Видалити</button>
               </div>
             </div>
           </article>
 
           <!-- Fav 3: Single Cheese -->
-          <article class="pair-card">
+          <article class="pair-card" data-category="cheese">
             <div class="pair-card-img-wrap">
               <img src="assets/images/cheese_poltava.png" alt="Полтавський ніжний" class="pair-card-img">
               <span class="match-badge" style="background:var(--color-primary-dark); color:#FFF;">Сир</span>
@@ -174,15 +188,31 @@
               <p class="pair-card-desc">Ніжний козячий сир з легкими квітковими нюансами та свіжою кислотністю.</p>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
                 <a href="product-card.html" class="btn btn-card-details" style="margin:0;">Картка сиру →</a>
-                <button type="button" style="color:#A04040; font-size:0.8rem; cursor:pointer;" title="Видалити з обраних">✕ Видалити</button>
+                <button type="button" class="btn-remove-fav" style="color:#A04040; font-size:0.8rem; cursor:pointer; background:none; border:none;" title="Видалити з обраних">✕ Видалити</button>
               </div>
             </div>
           </article>
 
         </div>
 
-        <div style="text-align:center; margin-top:var(--spacing-3xl);">
-          <a href="pairing-wizard.html" class="btn btn-gold">Знайти нову пару в майстрі підбору →</a>
+        <!-- Empty State -->
+        <div id="favorites-empty" style="display:none; text-align:center; padding: 48px 24px; background:#FFFFFF; border-radius:16px; border:1px dashed #D6CFC3;">
+          <p style="font-family:var(--font-serif); font-size:1.35rem; color:var(--color-primary-dark); margin-bottom:8px;">У цій категорії поки порожньо</p>
+          <p style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:20px;">Оберіть інший фільтр або поверніть збережені позиції.</p>
+          <button type="button" id="favorites-restore-btn" class="btn btn-primary-dark">Повернути колекцію</button>
+        </div>
+
+        <!-- Bottom Aesthetic CTA Banner -->
+        <div class="favorites-cta-banner">
+          <div style="max-width:540px;">
+            <span style="display:inline-block; font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#8A6D25; margin-bottom:6px;">НОВІ ГАСТРОНОМІЧНІ ПОЄДНАННЯ</span>
+            <h2 style="font-family:var(--font-serif); font-size:1.6rem; font-weight:600; color:var(--color-primary-dark); margin-bottom:6px;">Хочете поповнити свою дегустаційну колекцію?</h2>
+            <p style="font-size:0.92rem; color:var(--color-text-muted); line-height:1.5;">Пройдіть короткий підбір за смаковими нотами або перегляньте крафтові каталоги сирів і вин.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="pairing-wizard.html" class="btn btn-gold">Знайти нову пару →</a>
+            <a href="wine-catalog.html" class="btn btn-primary-dark">Каталог вин</a>
+          </div>
         </div>
 
       </div>
@@ -242,8 +272,9 @@
   </footer>
 
 
-  <!-- Universal Mobile Navigation Script -->
-  <script src="js/mobile-nav.js"></script>
+  <!-- Universal Mobile Navigation & Favorites Filter Scripts -->
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/favorites.js" defer></script>
 </body>
 </html>
 
