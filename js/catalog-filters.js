@@ -32,15 +32,6 @@ document.addEventListener('DOMContentLoaded', function () {
     cardsGrid.parentNode.insertBefore(emptyState, cardsGrid);
   }
 
-  // Текстовий індикатор результату біля кнопок
-  let statusEl = form.querySelector('.filter-status-note');
-  if (!statusEl) {
-    statusEl = document.createElement('p');
-    statusEl.className = 'filter-status-note';
-    statusEl.setAttribute('aria-live', 'polite');
-    form.appendChild(statusEl);
-  }
-
   function applyFilters(shouldScroll) {
     // Збираємо активні фільтри по групах (OR всередині групи, AND між групами)
     const activeByGroup = fieldsets
@@ -82,13 +73,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     cardsGrid.style.display = visibleCount === 0 ? 'none' : '';
     emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-
-    const totalSelected = pills.filter(function (p) { return p.classList.contains('active'); }).length;
-    if (totalSelected === 0) {
-      statusEl.textContent = 'Показано всю колекцію (' + cards.length + ' позиції).';
-    } else {
-      statusEl.textContent = 'Активних фільтрів: ' + totalSelected + ' • Знайдено позицій: ' + visibleCount;
-    }
 
     if (shouldScroll && collectionSection) {
       collectionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
