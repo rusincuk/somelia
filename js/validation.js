@@ -500,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
       message: messageInput.value.trim()
     };
 
-    console.log('✅ [SOMELIA Client Validation]: Дані успішно валідовано:', validatedData);
+    console.log('[SOMELIA Client Validation]: Дані успішно валідовано:', validatedData);
 
     // 6. Відкриваємо доступне модальне вікно успіху
     openSuccessModal(validatedData);

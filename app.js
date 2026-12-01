@@ -8,7 +8,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-  console.log('🍷 [SOMELIA Plugins]: Ініціалізація зовнішніх медіакомпонентів...');
+  console.log('[SOMELIA Plugins]: Ініціалізація зовнішніх медіакомпонентів...');
 
   // ===========================================================================
   // 1. ІНІЦІАЛІЗАЦІЯ TYPED.JS (Динамічний ефект друку слоганів у Hero)
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
       showCursor: true,    // Відображення мерехтливого курсора
       cursorChar: '|'      // Акуратний класичний курсор друку замість емодзі
     });
-    console.log('✅ [SOMELIA]: Typed.js успішно ініціалізовано');
+    console.log('[SOMELIA]: Typed.js успішно ініціалізовано');
   }
 
   // ===========================================================================
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
       showClass: 'fancybox-fadeIn',
       hideClass: 'fancybox-fadeOut'
     });
-    console.log('✅ [SOMELIA]: Fancybox v5 успішно зв\'язано з галереєю');
+    console.log('[SOMELIA]: Fancybox v5 успішно зв\'язано з галереєю');
   }
 
   // ===========================================================================
@@ -117,6 +117,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       }
     });
-    console.log('✅ [SOMELIA]: Swiper v11 успішно ініціалізовано');
+    console.log('[SOMELIA]: Swiper v11 успішно ініціалізовано');
   }
 });

@@ -10,7 +10,7 @@
   'use strict';
 
   document.addEventListener('DOMContentLoaded', () => {
-    console.log('🧀🍷 [SOMELIA QA Widget]: Ініціалізація калькулятора дегустації...');
+    console.log('[SOMELIA QA Widget]: Ініціалізація калькулятора дегустації...');
 
     // 1. Безпечне отримання посилань на DOM-елементи (Safe Querying)
     const guestsInput = document.getElementById('guests-count');
@@ -28,7 +28,7 @@
 
     // Перевірка наявності критичних елементів (Fail-Safe: запобігання TypeError)
     if (!guestsInput || !formatSelect || !totalPriceEl || !guestsErrorEl) {
-      console.warn('⚠️ [SOMELIA QA]: Елементи віджета не знайдено на сторінці. Вихід.');
+      console.warn('[SOMELIA QA]: Елементи віджета не знайдено на сторінці. Вихід.');
       return;
     }
 
@@ -178,7 +178,7 @@
         wineBottlesEl.textContent = `${totalWineBottles} ${bottleWord} (~0.5 пл./ос.)`;
       }
 
-      console.log(`📊 [SOMELIA QA Log]: Розраховано: гостей=${guests}, формат=${formatPricePerGuest} грн, допи=${extrasTotal} грн, сума=${totalAmount} грн`);
+      console.log(`[SOMELIA QA Log]: Розраховано: гостей=${guests}, формат=${formatPricePerGuest} грн, допи=${extrasTotal} грн, сума=${totalAmount} грн`);
     }
 
     // 2. Додавання слухачів подій (Events: input та change для миттєвого перерахунку)
@@ -196,7 +196,7 @@
         if (orderBtn.disabled) return;
         const total = totalPriceEl.textContent;
         const guests = guestsInput.value;
-        alert(`🍷 Дякуємо за вибір SOMELIA!\n\nДегустаційний сет для ${guests} гостей успішно сформовано.\nЗагальна вартість: ${total} грн.\n\nНаш сомельє зв'яжеться з вами для уточнення деталей.`);
+        alert(`Дякуємо за вибір SOMELIA!\n\nДегустаційний сет для ${guests} гостей успішно сформовано.\nЗагальна вартість: ${total} грн.\n\nНаш сомельє зв'яжеться з вами для уточнення деталей.`);
       });
     }
 
