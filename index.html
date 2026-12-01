@@ -79,35 +79,47 @@
           <span class="font-serif font-bold text-2xl tracking-wider text-[#203127]">SOMELIA</span>
         </a>
 
-        <!-- Desktop Navigation -->
+        <!-- Desktop Navigation (Єдине меню для всіх сторінок) -->
         <nav class="hidden md:flex items-center gap-1 lg:gap-5 text-sm font-medium" aria-label="Головна навігація сайту">
           <a href="index.html" class="px-3 py-2 text-[#203127] font-semibold border-b-2 border-[#203127] transition-colors" aria-current="page">Головна</a>
-          <a href="#how-it-works" class="px-3 py-2 text-stone-700 hover:text-[#203127] transition-colors">Як це працює</a>
-          <a href="#dobirka" class="px-3 py-2 text-stone-700 hover:text-[#203127] transition-colors">Добірка пар</a>
-          <a href="#media-hub" class="px-3 py-2 text-stone-700 hover:text-[#203127] transition-colors">Медіа-хаб</a>
-          <a href="#contacts" class="px-3 py-2 text-stone-700 hover:text-[#203127] transition-colors">Локація &amp; Карта</a>
+          <a href="pairing-wizard.html" class="px-3 py-2 text-stone-700 hover:text-[#203127] transition-colors">Підбір пари</a>
+          <a href="favorites.html" class="px-3 py-2 text-stone-700 hover:text-[#203127] transition-colors">Обрані пари</a>
 
           <!-- Dropdown: Каталоги -->
           <div class="relative group">
-            <button type="button" class="px-3 py-2 text-stone-700 hover:text-[#203127] flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#203127] rounded-lg" aria-haspopup="true" aria-expanded="false" aria-label="Меню каталогів сирів та вин">
+            <a href="cheese-catalog.html" class="px-3 py-2 text-stone-700 hover:text-[#203127] flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#203127] rounded-lg" aria-haspopup="true" aria-expanded="false" aria-label="Меню каталогів сирів та вин">
               <span>Каталоги</span>
-              <svg class="w-3.5 h-3.5 text-stone-500 group-hover:text-[#203127] transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </button>
-            <div class="absolute left-0 mt-2 w-48 rounded-xl shadow-xl bg-white border border-stone-200 py-2 hidden group-hover:block hover:block z-50">
-              <a href="cheese-catalog.html" class="block px-4 py-2 text-xs text-stone-700 hover:bg-[#FAF7F2] hover:text-[#203127]">Каталог сирів</a>
-              <a href="wine-catalog.html" class="block px-4 py-2 text-xs text-stone-700 hover:bg-[#FAF7F2] hover:text-[#203127]">Каталог вин</a>
-              <a href="product-card.html" class="block px-4 py-2 text-xs text-stone-700 hover:bg-[#FAF7F2] hover:text-[#203127]">Картка сиру</a>
+              <span class="text-xs text-stone-500 group-hover:text-[#203127] transition-transform group-hover:rotate-180" aria-hidden="true">▾</span>
+            </a>
+            <div class="absolute left-0 top-full pt-2 w-48 hidden group-hover:block z-50">
+              <div class="rounded-xl shadow-xl bg-white border border-stone-200 py-2">
+                <a href="cheese-catalog.html" class="block px-4 py-2 text-xs text-stone-700 hover:bg-[#FAF7F2] hover:text-[#203127]">Каталог сирів</a>
+                <a href="wine-catalog.html" class="block px-4 py-2 text-xs text-stone-700 hover:bg-[#FAF7F2] hover:text-[#203127]">Каталог вин</a>
+                <a href="product-card.html" class="block px-4 py-2 text-xs text-stone-700 hover:bg-[#FAF7F2] hover:text-[#203127]">Картка сиру</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dropdown: Більше -->
+          <div class="relative group">
+            <a href="contacts.html" class="px-3 py-2 text-stone-700 hover:text-[#203127] flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#203127] rounded-lg" aria-haspopup="true" aria-expanded="false" aria-label="Додаткові розділи">
+              <span>Більше</span>
+              <span class="text-xs text-stone-500 group-hover:text-[#203127] transition-transform group-hover:rotate-180" aria-hidden="true">▾</span>
+            </a>
+            <div class="absolute left-0 top-full pt-2 w-48 hidden group-hover:block z-50">
+              <div class="rounded-xl shadow-xl bg-white border border-stone-200 py-2">
+                <a href="contacts.html" class="block px-4 py-2 text-xs text-stone-700 hover:bg-[#FAF7F2] hover:text-[#203127]">Про нас та контакти</a>
+                <a href="favorites.html" class="block px-4 py-2 text-xs text-stone-700 hover:bg-[#FAF7F2] hover:text-[#203127]">Обрані пари</a>
+              </div>
             </div>
           </div>
         </nav>
 
         <!-- Header Actions -->
         <div class="hidden md:flex items-center gap-4">
-          <a href="contacts.html" class="text-sm font-semibold text-stone-700 hover:text-stone-900 transition-colors focus-visible:ring-2 focus-visible:ring-[#203127] rounded-lg px-2 py-1">Контакти</a>
+          <a href="contacts.html" class="text-sm font-semibold text-stone-700 hover:text-stone-900 transition-colors focus-visible:ring-2 focus-visible:ring-[#203127] rounded-lg px-2 py-1">Увійти</a>
           <a href="pairing-wizard.html" class="inline-flex items-center justify-center bg-[#203127] hover:bg-[#16241C] text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#203127]">
-            Почати підбір
+            Почати
           </a>
         </div>
 
@@ -133,22 +145,6 @@
           <span>Головна</span>
           <span class="text-xs text-[#203127]">●</span>
         </a>
-        <a href="#how-it-works" class="px-4 py-3 rounded-xl text-stone-800 hover:bg-[#F4EFE6] hover:text-[#203127] transition-colors flex items-center justify-between">
-          <span>Як це працює</span>
-          <span class="text-stone-400">›</span>
-        </a>
-        <a href="#dobirka" class="px-4 py-3 rounded-xl text-stone-800 hover:bg-[#F4EFE6] hover:text-[#203127] transition-colors flex items-center justify-between">
-          <span>Добірка пар</span>
-          <span class="text-stone-400">›</span>
-        </a>
-        <a href="#media-hub" class="px-4 py-3 rounded-xl text-stone-800 hover:bg-[#F4EFE6] hover:text-[#203127] transition-colors flex items-center justify-between">
-          <span>Медіа-хаб</span>
-          <span class="text-stone-400">›</span>
-        </a>
-        <a href="#contacts" class="px-4 py-3 rounded-xl text-stone-800 hover:bg-[#F4EFE6] hover:text-[#203127] transition-colors flex items-center justify-between">
-          <span>Локація та дегустації</span>
-          <span class="text-stone-400">›</span>
-        </a>
         <a href="cheese-catalog.html" class="px-4 py-3 rounded-xl text-stone-800 hover:bg-[#F4EFE6] hover:text-[#203127] transition-colors flex items-center justify-between">
           <span>Каталог сирів</span>
           <span class="text-stone-400">›</span>
@@ -159,6 +155,14 @@
         </a>
         <a href="pairing-wizard.html" class="px-4 py-3 rounded-xl text-stone-800 hover:bg-[#F4EFE6] hover:text-[#203127] transition-colors flex items-center justify-between">
           <span>Підбір пари</span>
+          <span class="text-stone-400">›</span>
+        </a>
+        <a href="favorites.html" class="px-4 py-3 rounded-xl text-stone-800 hover:bg-[#F4EFE6] hover:text-[#203127] transition-colors flex items-center justify-between">
+          <span>Обрані пари</span>
+          <span class="text-stone-400">›</span>
+        </a>
+        <a href="contacts.html" class="px-4 py-3 rounded-xl text-stone-800 hover:bg-[#F4EFE6] hover:text-[#203127] transition-colors flex items-center justify-between">
+          <span>Про нас та контакти</span>
           <span class="text-stone-400">›</span>
         </a>
       </nav>
