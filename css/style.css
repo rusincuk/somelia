@@ -1884,10 +1884,130 @@ fieldset {
 /* --------------------------------------------------------------------------
    20. FAVORITES & CONTACTS
    -------------------------------------------------------------------------- */
+.favorites-hero-banner {
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+  background: linear-gradient(135deg, #203127 0%, #27382F 58%, #3D1B22 100%);
+  color: #FFFFFF;
+  text-align: center;
+  border-bottom: 3px solid #EBD59B;
+}
+
+.favorites-hero-banner::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 213, 155, 0.18) 0%, rgba(235, 213, 155, 0) 70%);
+  pointer-events: none;
+}
+
+.favorites-hero-banner::after {
+  content: "";
+  position: absolute;
+  bottom: -90px;
+  left: -50px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(138, 109, 37, 0.22) 0%, rgba(138, 109, 37, 0) 70%);
+  pointer-events: none;
+}
+
+.favorites-hero-eyebrow {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #EBD59B;
+  background: rgba(235, 213, 155, 0.12);
+  border: 1px solid rgba(235, 213, 155, 0.35);
+  margin-bottom: var(--spacing-md);
+}
+
+.favorites-hero-banner .page-header-title {
+  color: #FFFFFF;
+}
+
+.favorites-hero-banner .page-header-subtitle {
+  color: #E5DFD5;
+}
+
+.favorites-stats-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--spacing-lg);
+}
+
+.favorites-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  font-size: 0.82rem;
+  color: #FAF7F2;
+}
+
+.favorites-stat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #EBD59B;
+}
+
 .favorites-section {
-  padding: var(--spacing-4xl) 0;
-  background-color: var(--color-cream-bg);
+  padding: var(--spacing-3xl) 0 var(--spacing-4xl);
+  background: radial-gradient(circle at top right, rgba(235, 213, 155, 0.12), transparent 45%), var(--color-cream-bg);
   min-height: 60vh;
+}
+
+.favorites-section .chip {
+  background-color: #FFFFFF;
+  color: var(--color-primary-dark);
+  border: 1.5px solid #D6CFC3;
+  box-shadow: 0 2px 6px rgba(32, 49, 39, 0.04);
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.favorites-section .chip:hover {
+  border-color: var(--color-primary-dark);
+  color: var(--color-primary-dark);
+  background-color: #F4EFE6;
+  transform: translateY(-1px);
+}
+
+.favorites-section .chip.active {
+  background-color: var(--color-primary-dark);
+  color: #EBD59B;
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 6px 16px rgba(32, 49, 39, 0.2);
+}
+
+.favorites-cta-banner {
+  margin-top: var(--spacing-3xl);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(120deg, #F4EFE6 0%, #FFFFFF 55%, #F7EFE4 100%);
+  border: 1px solid #E5DFD5;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
 }
 
 .contacts-section {
