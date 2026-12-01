@@ -21,5 +21,10 @@ __pycache__/
 *.docx
 *.pdf
 *.log
+ЗВІТ_*
+Звіт_*
+build_lab*.py
+generate_*.py
+report_helpers.py
 scratch_crops/
 screenshots/
