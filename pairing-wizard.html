@@ -165,22 +165,19 @@
               </div>
               <div class="wizard-choice-grid">
                 <label class="wizard-choice-card selected">
-                  <input type="radio" name="start_mode" value="cheese" checked style="position:absolute;opacity:0;">
-                  <div class="wizard-choice-icon">🧀</div>
+                  <input type="radio" name="start_mode" value="cheese" checked style="position:absolute;opacity:0;pointer-events:none;">
                   <div class="wizard-choice-name">У мене є сир</div>
                   <div class="wizard-choice-hint">Оберіть сир з каталогу, і ми знайдемо вино, що розкриє його характер.</div>
                 </label>
 
                 <label class="wizard-choice-card">
-                  <input type="radio" name="start_mode" value="wine" style="position:absolute;opacity:0;">
-                  <div class="wizard-choice-icon">🍷</div>
+                  <input type="radio" name="start_mode" value="wine" style="position:absolute;opacity:0;pointer-events:none;">
                   <div class="wizard-choice-name">У мене є вино</div>
                   <div class="wizard-choice-hint">Вкажіть пляшку, і ми підберемо сир, який підкреслить кожну ноту.</div>
                 </label>
 
                 <label class="wizard-choice-card">
-                  <input type="radio" name="start_mode" value="free" style="position:absolute;opacity:0;">
-                  <div class="wizard-choice-icon">✨</div>
+                  <input type="radio" name="start_mode" value="free" style="position:absolute;opacity:0;pointer-events:none;">
                   <div class="wizard-choice-name">Повна свобода</div>
                   <div class="wizard-choice-hint">Пройдіть короткий тест, і ми створимо гармонійну пару під ваш смак.</div>
                 </label>
@@ -193,18 +190,21 @@
                 <span class="wizard-step-num">2</span>
                 <h2 class="wizard-step-title">Оберіть профіль смаку</h2>
               </div>
-              <div class="filter-pill-options" style="margin-bottom: var(--spacing-lg);">
-                <button type="button" class="btn-filter-pill active">Горіховий</button>
-                <button type="button" class="btn-filter-pill active">Пряний</button>
-                <button type="button" class="btn-filter-pill">Вершковий</button>
-                <button type="button" class="btn-filter-pill">Фруктовий</button>
-                <button type="button" class="btn-filter-pill">Землистий</button>
-                <button type="button" class="btn-filter-pill">Мінеральний</button>
+              <div id="wizard-flavors" class="filter-pill-options" style="margin-bottom: var(--spacing-lg);">
+                <button type="button" class="btn-filter-pill active" aria-pressed="true">Горіховий</button>
+                <button type="button" class="btn-filter-pill active" aria-pressed="true">Пряний</button>
+                <button type="button" class="btn-filter-pill" aria-pressed="false">Вершковий</button>
+                <button type="button" class="btn-filter-pill" aria-pressed="false">Фруктовий</button>
+                <button type="button" class="btn-filter-pill" aria-pressed="false">Землистий</button>
+                <button type="button" class="btn-filter-pill" aria-pressed="false">Мінеральний</button>
               </div>
 
               <div class="range-slider-wrap">
-                <label class="form-label">Інтенсивність смаку:</label>
-                <input type="range" min="1" max="5" value="4" style="width:100%; accent-color: var(--color-primary-dark);">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="intensity-slider" class="form-label mb-0">Інтенсивність смаку:</label>
+                  <span id="intensity-label-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F4EFE6] text-[#203127] border border-[#E5DFD5]">Виразний</span>
+                </div>
+                <input type="range" id="intensity-slider" name="intensity" min="1" max="5" step="0.01" value="4" class="somelia-range-slider" aria-label="Інтенсивність смаку">
                 <div class="slider-labels">
                   <span>Делікатний</span>
                   <span>Збалансований</span>
@@ -219,12 +219,12 @@
                 <span class="wizard-step-num">3</span>
                 <h2 class="wizard-step-title">Бажаний регіон та нагода</h2>
               </div>
-              <div class="filter-pill-options">
-                <button type="button" class="btn-filter-pill active">Карпати</button>
-                <button type="button" class="btn-filter-pill">Закарпаття</button>
-                <button type="button" class="btn-filter-pill">Полтавщина</button>
-                <button type="button" class="btn-filter-pill">Одещина</button>
-                <button type="button" class="btn-filter-pill">Будь-який український терруар</button>
+              <div id="wizard-regions" class="filter-pill-options">
+                <button type="button" class="btn-filter-pill active" aria-pressed="true">Карпати</button>
+                <button type="button" class="btn-filter-pill" aria-pressed="false">Закарпаття</button>
+                <button type="button" class="btn-filter-pill" aria-pressed="false">Полтавщина</button>
+                <button type="button" class="btn-filter-pill" aria-pressed="false">Одещина</button>
+                <button type="button" class="btn-filter-pill" data-region="any" aria-pressed="false">Будь-який український терруар</button>
               </div>
             </div>
 
@@ -465,8 +465,9 @@
   </footer>
 
 
-  <!-- Universal Mobile Navigation & Interactive Calculator Widget Scripts -->
+  <!-- Universal Mobile Navigation, Pairing Wizard & Calculator Widget Scripts -->
   <script src="js/mobile-nav.js" defer></script>
+  <script src="js/pairing-wizard.js" defer></script>
   <script src="js/widget.js" defer></script>
 </body>
 </html>
