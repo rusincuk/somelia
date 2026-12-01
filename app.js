@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
       startDelay: 400,     // Затримка перед стартом першого циклу
       loop: true,          // Нескінченне зациклення ефекту
       showCursor: true,    // Відображення мерехтливого курсора
-      cursorChar: '🍷'     // Тематичний символ курсора замість стандартної палички
+      cursorChar: '|'      // Акуратний класичний курсор друку замість емодзі
     });
     console.log('✅ [SOMELIA]: Typed.js успішно ініціалізовано');
   }
