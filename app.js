@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // ===========================================================================
   const typedTarget = document.getElementById('typed-somelia');
   if (typedTarget && typeof Typed !== 'undefined') {
+    typedTarget.textContent = '';
     new Typed('#typed-somelia', {
       strings: [
         'крафтових сирів та шляхетного вина.',

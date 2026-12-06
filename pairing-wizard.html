@@ -140,8 +140,8 @@
     <!-- WIZARD FORM -->
     <section class="wizard-section">
       <div class="container">
-        <div class="wizard-card">
-          <form action="pairing-result.html" method="GET">
+        <div class="wizard-card somelia-reveal">
+          <form id="pairing-wizard-form" action="pairing-result.html" method="GET">
             
             <!-- Step 1 -->
             <div class="wizard-step-block">
@@ -168,6 +168,7 @@
                   <div class="wizard-choice-hint">Пройдіть короткий тест, і ми створимо гармонійну пару під ваш смак.</div>
                 </label>
               </div>
+              <div id="wizard-item-picker-wrap" class="wizard-picker-wrap" aria-live="polite"></div>
             </div>
 
             <!-- Step 2 -->
@@ -216,12 +217,18 @@
 
             <!-- Submit Button -->
             <div class="wizard-actions">
-              <a href="pairing-result.html" class="btn btn-gold" style="font-size: 1.1rem; padding: 14px 42px;">Розрахувати ідеальну пару (Match Score) →</a>
+              <div id="wizard-live-preview" class="wizard-live-preview" aria-live="polite"></div>
+              <div>
+                <button type="submit" id="wizard-submit-btn" class="btn btn-gold btn-shimmer" style="font-size: 1.05rem; padding: 14px 40px;">Розрахувати ідеальну пару (Match Score) →</button>
+              </div>
               <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 10px;">Жодної магії. Лише чесний алгоритм, що розуміє смак.</p>
             </div>
 
           </form>
         </div>
+
+        <!-- Inline Pairing Result -->
+        <div id="wizard-inline-result" class="wizard-inline-result hidden" aria-live="polite"></div>
       </div>
     </section>
 
@@ -230,7 +237,7 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-center max-w-2xl mx-auto mb-12 somelia-reveal">
           <h2 id="calc-widget-title" class="font-serif font-bold text-3xl sm:text-4xl text-[#203127] mb-3">
             Калькулятор дегустаційного сету
           </h2>
@@ -240,7 +247,7 @@
         </div>
 
         <!-- Calculator Card -->
-        <div class="bg-white rounded-3xl border border-stone-200 shadow-xl overflow-hidden">
+        <div class="bg-white rounded-3xl border border-stone-200 shadow-xl overflow-hidden somelia-reveal">
           <div class="grid grid-cols-1 lg:grid-cols-12">
             
             <!-- Left Panel: Parameters (7 cols) -->
@@ -255,7 +262,7 @@
                   </label>
                   <span class="text-xs text-stone-500 font-mono">діапазон: 1–50 осіб</span>
                 </div>
-                <div class="relative">
+                <div id="guests-input-wrap" class="relative">
                   <input 
                     type="number" 
                     id="guests-count" 
@@ -299,53 +306,180 @@
                 </span>
                 <div class="space-y-3">
                   
-                  <label class="flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200 hover:bg-stone-50/80 cursor-pointer transition-colors group">
+                  <label class="calc-option-card flex items-start gap-3.5 p-3.5 rounded-xl border cursor-pointer group" data-extra-key="sommelier" data-extra-label="Послуги сомельє (2 год)" data-extra-price="1500">
                     <input 
                       type="checkbox" 
                       id="opt-sommelier" 
                       name="opt-sommelier" 
-                      class="mt-0.5 w-5 h-5 rounded border-stone-300 text-amber-600 focus:ring-amber-600 cursor-pointer"
+                      class="sr-only"
                     >
-                    <div class="flex-grow flex items-center justify-between text-sm">
+                    <span class="calc-option-check" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" class="w-3.5 h-3.5">
+                        <path class="calc-check-path" d="M3.2 8.4L6.4 11.6L12.8 4.4" stroke="#EBD59B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <div class="flex-grow flex items-center justify-between text-sm gap-2">
                       <span class="text-stone-800 font-medium group-hover:text-stone-900">Послуги сертифікованого сомельє на 2 години</span>
-                      <span class="text-xs font-bold text-[#203127] bg-stone-100 px-2 py-1 rounded-md">+1 500 грн</span>
+                      <span class="calc-option-price shrink-0 ml-2 text-xs font-bold text-[#203127] bg-stone-100 px-2.5 py-1 rounded-md">+1 500 грн</span>
                     </div>
                   </label>
 
-                  <label class="flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200 hover:bg-stone-50/80 cursor-pointer transition-colors group">
+                  <label class="calc-option-card flex items-start gap-3.5 p-3.5 rounded-xl border cursor-pointer group" data-extra-key="oakBox" data-extra-label="Дубовий бокс та ніж" data-extra-price="600">
                     <input 
                       type="checkbox" 
                       id="opt-oak-box" 
                       name="opt-oak-box" 
-                      class="mt-0.5 w-5 h-5 rounded border-stone-300 text-amber-600 focus:ring-amber-600 cursor-pointer"
+                      class="sr-only"
                     >
-                    <div class="flex-grow flex items-center justify-between text-sm">
+                    <span class="calc-option-check" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" class="w-3.5 h-3.5">
+                        <path class="calc-check-path" d="M3.2 8.4L6.4 11.6L12.8 4.4" stroke="#EBD59B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <div class="flex-grow flex items-center justify-between text-sm gap-2">
                       <span class="text-stone-800 font-medium group-hover:text-stone-900">Подарунковий дубовий бокс для подачі та ніж для сиру</span>
-                      <span class="text-xs font-bold text-[#203127] bg-stone-100 px-2 py-1 rounded-md">+600 грн</span>
+                      <span class="calc-option-price shrink-0 ml-2 text-xs font-bold text-[#203127] bg-stone-100 px-2.5 py-1 rounded-md">+600 грн</span>
                     </div>
                   </label>
 
-                  <label class="flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200 hover:bg-stone-50/80 cursor-pointer transition-colors group">
+                  <label class="calc-option-card flex items-start gap-3.5 p-3.5 rounded-xl border cursor-pointer group" data-extra-key="delivery" data-extra-label="Експрес-доставка (термобокс)" data-extra-price="250">
                     <input 
                       type="checkbox" 
                       id="opt-delivery" 
                       name="opt-delivery" 
-                      class="mt-0.5 w-5 h-5 rounded border-stone-300 text-amber-600 focus:ring-amber-600 cursor-pointer"
+                      class="sr-only"
                     >
-                    <div class="flex-grow flex items-center justify-between text-sm">
+                    <span class="calc-option-check" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" class="w-3.5 h-3.5">
+                        <path class="calc-check-path" d="M3.2 8.4L6.4 11.6L12.8 4.4" stroke="#EBD59B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <div class="flex-grow flex items-center justify-between text-sm gap-2">
                       <span class="text-stone-800 font-medium group-hover:text-stone-900">Експрес-доставка у термобоксі (гарантія свіжості)</span>
-                      <span class="text-xs font-bold text-[#203127] bg-stone-100 px-2 py-1 rounded-md">+250 грн</span>
+                      <span class="calc-option-price shrink-0 ml-2 text-xs font-bold text-[#203127] bg-stone-100 px-2.5 py-1 rounded-md">+250 грн</span>
                     </div>
                   </label>
 
                 </div>
               </div>
 
+              <!-- Параметр 4: Дата та час подачі -->
+              <div>
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                  <label for="tasting-date" class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
+                    <span>4. Дата та час подачі</span>
+                    <span class="text-red-500" aria-hidden="true">*</span>
+                  </label>
+                </div>
+
+                <div id="date-input-wrap" class="relative">
+                  <input 
+                    type="date" 
+                    id="tasting-date" 
+                    name="tasting-date" 
+                    class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-stone-900 text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition-all shadow-sm"
+                    aria-describedby="date-error"
+                    aria-invalid="false"
+                  >
+                </div>
+                <p id="date-error" class="hidden text-xs font-semibold text-red-600 mt-1.5" role="alert"></p>
+
+                <div id="tasting-time-slots" class="flex flex-wrap gap-2 mt-3" role="group" aria-label="Час подачі або доставки">
+                  <button type="button" class="calc-pill-btn" data-time-slot="12:00–15:00" aria-pressed="false">12:00–15:00</button>
+                  <button type="button" class="calc-pill-btn" data-time-slot="15:00–18:00" aria-pressed="false">15:00–18:00</button>
+                  <button type="button" class="calc-pill-btn active" data-time-slot="18:00–21:00" aria-pressed="true">18:00–21:00</button>
+                  <button type="button" class="calc-pill-btn" data-time-slot="21:00–23:00" aria-pressed="false">21:00–23:00</button>
+                </div>
+              </div>
+
+              <!-- Параметр 5: Отримання та доставка на дім -->
+              <div>
+                <span class="block text-sm font-bold text-stone-800 mb-2.5">
+                  5. Отримання та доставка на дім
+                </span>
+                <div class="delivery-mode-grid">
+                  <button type="button" id="delivery-mode-pickup" class="delivery-mode-card active" data-delivery-mode="pickup" aria-pressed="true">
+                    <span class="delivery-mode-title">Самовивіз</span>
+                    <span class="delivery-mode-sub">Київ, вул. Смаку, 12 • Безкоштовно</span>
+                  </button>
+                  <button type="button" id="delivery-mode-home" class="delivery-mode-card" data-delivery-mode="home" aria-pressed="false">
+                    <span class="delivery-mode-title">Доставка на дім</span>
+                    <span class="delivery-mode-sub">Кур'єром у термобоксі • +250 грн</span>
+                  </button>
+                </div>
+
+                <p id="pickup-info-note" class="text-xs text-stone-500 mt-2">
+                  Пункт видачі: Київ, вул. Смаку, 12 (щодня з 10:00 до 21:00).
+                </p>
+
+                <div id="home-delivery-fields" class="delivery-fields-collapse">
+                  <div>
+                    <div class="delivery-form-box space-y-3.5">
+                      <div>
+                        <label for="delivery-city" class="block text-xs font-bold text-stone-700 mb-1">Місто доставки</label>
+                        <select id="delivery-city" name="delivery-city" class="delivery-field-input">
+                          <option value="Київ" selected>Київ</option>
+                          <option value="Львів">Львів</option>
+                          <option value="Одеса">Одеса</option>
+                          <option value="Івано-Франківськ">Івано-Франківськ</option>
+                          <option value="Полтава">Полтава</option>
+                          <option value="Ужгород">Ужгород</option>
+                          <option value="Інше місто (термобокс)">Інше місто (термобокс)</option>
+                        </select>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-7">
+                          <label for="delivery-street" class="block text-xs font-bold text-stone-700 mb-1">
+                            Вулиця та будинок <span class="text-red-500" aria-hidden="true">*</span>
+                          </label>
+                          <input type="text" id="delivery-street" name="delivery-street" maxlength="100" class="delivery-field-input" placeholder="напр. вул. Хрещатик, 22" aria-describedby="delivery-street-error" aria-invalid="false">
+                          <p id="delivery-street-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                        </div>
+                        <div class="sm:col-span-5">
+                          <label for="delivery-apt" class="block text-xs font-bold text-stone-700 mb-1">Квартира / поверх</label>
+                          <input type="text" id="delivery-apt" name="delivery-apt" maxlength="30" class="delivery-field-input" placeholder="кв. 14, 3 поверх" aria-describedby="delivery-apt-error" aria-invalid="false">
+                          <p id="delivery-apt-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label for="delivery-name" class="block text-xs font-bold text-stone-700 mb-1">
+                            Ім'я та прізвище <span class="text-red-500" aria-hidden="true">*</span>
+                          </label>
+                          <input type="text" id="delivery-name" name="delivery-name" maxlength="60" class="delivery-field-input" placeholder="Олена Коваленко" aria-describedby="delivery-name-error" aria-invalid="false">
+                          <p id="delivery-name-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                        </div>
+                        <div>
+                          <label for="delivery-phone" class="block text-xs font-bold text-stone-700 mb-1">
+                            Телефон <span class="text-red-500" aria-hidden="true">*</span>
+                          </label>
+                          <input type="tel" id="delivery-phone" name="delivery-phone" maxlength="20" class="delivery-field-input" placeholder="+380 67 123 45 67" aria-describedby="delivery-phone-error" aria-invalid="false">
+                          <p id="delivery-phone-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label for="delivery-comment" class="block text-xs font-bold text-stone-700 mb-1">Коментар для кур'єра</label>
+                        <input type="text" id="delivery-comment" name="delivery-comment" maxlength="200" class="delivery-field-input" placeholder="Домофон, код під'їзду або побажання до температури вина" aria-describedby="delivery-comment-error" aria-invalid="false">
+                        <p id="delivery-comment-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                      </div>
+
+                      <label class="flex items-center gap-2.5 text-xs text-stone-700 cursor-pointer select-none pt-1">
+                        <input type="checkbox" id="delivery-contactless" name="delivery-contactless" class="w-4 h-4 rounded border-stone-300 text-amber-600 focus:ring-amber-600 cursor-pointer">
+                        <span>Залишити замовлення біля дверей (безконтактна доставка)</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
             </div>
 
             <!-- Right Panel: Live Calculation Result (5 cols) -->
-            <div class="lg:col-span-5 bg-gradient-to-b from-[#203127] to-[#16241C] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-              <div>
+            <div class="calc-summary-panel relative overflow-hidden lg:col-span-5 bg-gradient-to-b from-[#203127] to-[#16241C] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+              <div class="relative z-10">
                 <span class="text-xs font-bold tracking-widest uppercase text-[#EBD59B] mb-2 block">ПІДСУМОК РОЗРАХУНКУ</span>
                 <h3 class="font-serif font-bold text-2xl text-white mb-6">Вартість дегустації</h3>
 
@@ -359,6 +493,12 @@
                   <div class="text-xs text-[#EBD59B]/90 mt-2 font-mono">
                     <span id="per-guest-price">590</span> грн / на одного гостя
                   </div>
+                </div>
+
+                <!-- Selected Extras Live List -->
+                <div id="calc-selected-extras-wrap" class="calc-extras-wrap is-empty mb-5 border-t border-white/15 pt-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-[#EBD59B]/90 mb-2.5">Обрані додаткові опції</div>
+                  <ul id="calc-selected-extras-list" class="space-y-2 text-xs sm:text-sm" aria-live="polite"></ul>
                 </div>
 
                 <!-- Product Estimates (Norms) -->
@@ -375,15 +515,23 @@
                     <span class="text-stone-300">Час підготовки сету:</span>
                     <span class="font-bold text-white">до 3 годин</span>
                   </div>
+                  <div class="flex justify-between items-start gap-3">
+                    <span class="text-stone-300 shrink-0">Дата та час:</span>
+                    <span id="calc-delivery-datetime" class="font-bold text-[#EBD59B] text-right">—</span>
+                  </div>
+                  <div class="flex justify-between items-start gap-3">
+                    <span class="text-stone-300 shrink-0">Отримання:</span>
+                    <span id="calc-delivery-summary" class="font-bold text-white text-right">Самовивіз (Київ)</span>
+                  </div>
                 </div>
               </div>
 
               <!-- Action Button -->
-              <div class="pt-6">
+              <div class="pt-6 relative z-10">
                 <button 
                   type="button" 
                   id="order-tasting-btn" 
-                  class="w-full py-3.5 px-6 rounded-xl bg-[#EBD59B] hover:bg-[#DFCA8F] text-[#203127] font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all duration-200 active:scale-98 focus:outline-none focus:ring-4 focus:ring-amber-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  class="btn-shimmer w-full py-3.5 px-6 rounded-xl bg-[#EBD59B] hover:bg-[#DFCA8F] text-[#203127] font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all duration-200 active:scale-98 focus:outline-none focus:ring-4 focus:ring-amber-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   Замовити дегустаційний сет →
                 </button>
@@ -396,6 +544,65 @@
 
       </div>
     </section>
+
+    <!-- Order Confirmation Modal -->
+    <div id="tasting-order-modal" class="somelia-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" aria-hidden="true">
+      <div class="somelia-modal-dialog">
+        <div class="somelia-modal-header">
+          <button type="button" id="order-modal-close" class="somelia-modal-close" aria-label="Закрити вікно замовлення">✕</button>
+          <div class="modal-check-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">
+              <path class="modal-check-path" d="M5 12.5L9.8 17.3L19 7.5" stroke="#EBD59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#EBD59B] mb-1">
+            ЗАМОВЛЕННЯ <span id="modal-order-number">SML-0000</span>
+          </div>
+          <h3 id="order-modal-title" class="font-serif font-bold text-2xl text-white">Замовлення сформовано!</h3>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1">Наш сомельє вже готує вашу гастрономічну добірку до обраного часу.</p>
+        </div>
+
+        <div class="p-6 space-y-1 text-stone-800">
+          <div class="somelia-receipt-row">
+            <span class="text-stone-500">Дегустаційний сет:</span>
+            <span id="modal-receipt-set" class="font-semibold text-right text-[#203127]">—</span>
+          </div>
+          <div class="somelia-receipt-row">
+            <span class="text-stone-500">Гості та норми:</span>
+            <span id="modal-receipt-guests" class="font-semibold text-right">—</span>
+          </div>
+          <div class="somelia-receipt-row">
+            <span class="text-stone-500">Дата та час:</span>
+            <span id="modal-receipt-datetime" class="font-semibold text-right text-[#203127]">—</span>
+          </div>
+          <div class="somelia-receipt-row">
+            <span class="text-stone-500">Отримання:</span>
+            <span id="modal-receipt-delivery" class="font-semibold text-right max-w-[62%]">—</span>
+          </div>
+          <div class="somelia-receipt-row">
+            <span class="text-stone-500">Додаткові опції:</span>
+            <span id="modal-receipt-extras" class="font-semibold text-right max-w-[62%]">—</span>
+          </div>
+          <div id="modal-receipt-note-row" class="somelia-receipt-row hidden">
+            <span class="text-stone-500">Коментар:</span>
+            <span id="modal-receipt-note" class="font-medium text-right max-w-[62%] text-stone-700">—</span>
+          </div>
+          <div class="flex items-center justify-between pt-4 mt-2 border-t-2 border-[#E5DFD5]">
+            <span class="font-bold text-stone-900">До сплати:</span>
+            <span id="modal-receipt-total" class="font-serif font-bold text-2xl text-[#203127]">—</span>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 flex flex-col sm:flex-row gap-3">
+          <button type="button" id="modal-copy-btn" class="flex-1 py-3 px-4 rounded-xl border border-stone-300 bg-[#FAF7F2] hover:bg-stone-100 text-[#203127] font-bold text-sm transition-colors cursor-pointer">
+            Скопіювати чек
+          </button>
+          <button type="button" id="modal-done-btn" class="flex-1 py-3 px-4 rounded-xl bg-[#203127] hover:bg-[#16241C] text-[#EBD59B] font-bold text-sm transition-colors cursor-pointer">
+            Готово
+          </button>
+        </div>
+      </div>
+    </div>
 
   </main>
 
@@ -451,8 +658,9 @@
   </footer>
 
 
-  <!-- Universal Mobile Navigation, Pairing Wizard & Calculator Widget Scripts -->
+  <!-- Universal Mobile Navigation, Pairing Engine, Pairing Wizard & Calculator Widget Scripts -->
   <script src="js/mobile-nav.js" defer></script>
+  <script src="js/pairing-engine.js" defer></script>
   <script src="js/pairing-wizard.js" defer></script>
   <script src="js/widget.js" defer></script>
 </body>
