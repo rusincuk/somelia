@@ -306,3 +306,15 @@ body {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+
+/* Off-screen section rendering optimization (zero visual change) */
+#how-it-works,
+#dobirka,
+#gallery,
+#media-hub,
+#reviews,
+#contacts,
+footer[role="contentinfo"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}

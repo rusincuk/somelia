@@ -23,15 +23,12 @@
   <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/hero_wine_cheese_960.webp 960w, assets/images/hero_wine_cheese_1280.webp 1280w, assets/images/hero_wine_cheese.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/hero_wine_cheese_640.webp 640w, assets/images/hero_wine_cheese_960.webp 960w, assets/images/hero_wine_cheese_1280.webp 1280w, assets/images/hero_wine_cheese.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Compiled Tailwind CSS v3 (static minified bundle, zero runtime JS) -->
+  <!-- Unified Compiled Tailwind CSS v3 + Custom Styles (single minified CSS request) -->
   <link rel="stylesheet" href="css/tailwind-home.css">
-
-  <!-- Custom Stylesheet for fine-grained typography, CSS Variables (:root) & Multimedia Aspect-Ratio -->
-  <link rel="stylesheet" href="custom-styles.css">
 </head>
 <body class="bg-[#FAF7F2] text-[#212121] font-sans antialiased flex flex-col min-h-screen selection:bg-[#EBD59B] selection:text-[#26241E]">
 
@@ -146,7 +143,7 @@
     <section class="relative min-h-[560px] lg:min-h-[640px] flex items-center bg-stone-950 text-white overflow-hidden" aria-labelledby="hero-title">
       <!-- Background Image (Responsive WebP with fast JPG fallback) -->
       <picture class="absolute inset-0 w-full h-full">
-        <source srcset="assets/images/hero_wine_cheese_960.webp 960w, assets/images/hero_wine_cheese_1280.webp 1280w, assets/images/hero_wine_cheese.webp 1920w" sizes="100vw" type="image/webp">
+        <source srcset="assets/images/hero_wine_cheese_640.webp 640w, assets/images/hero_wine_cheese_960.webp 960w, assets/images/hero_wine_cheese_1280.webp 1280w, assets/images/hero_wine_cheese.webp 1920w" sizes="100vw" type="image/webp">
         <img src="assets/images/hero_wine_cheese.jpg" alt="Шляхетне вино та крафтовий сир SOMELIA на дубовій дошці" class="w-full h-full object-cover object-center filter brightness-90" width="1920" height="1080" fetchpriority="high" decoding="async">
       </picture>
       <!-- Gradient Overlay for WCAG 2.2 contrast compliance -->
@@ -154,9 +151,11 @@
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
         <div class="max-w-xl">
-          <h1 id="hero-title" class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6 min-h-[116px] sm:min-h-[144px] lg:min-h-[168px]">
+          <h1 id="hero-title" class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
             Симфонія смаку:<br>
-            <span id="typed-somelia" class="text-[#EBD59B]">крафтових сирів та шляхетного вина.</span>
+            <span class="block min-h-[185px] sm:min-h-[180px] lg:min-h-[225px]" style="contain: layout style;">
+              <span id="typed-somelia" class="text-[#EBD59B]">крафтових сирів та шляхетного вина.</span>
+            </span>
           </h1>
           <p class="text-base sm:text-lg text-stone-200 leading-relaxed mb-8 max-w-lg">
             Вишукані поєднання сирів і вин для моментів, які хочеться смакувати. Відкрийте багатство локальних українських теруарів та сироварень.
@@ -881,7 +880,7 @@
         <!-- Column 1: Brand Info -->
         <div class="space-y-4">
           <div class="flex items-center gap-3">
-            <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" class="w-9 h-9 object-contain" width="36" height="36">
+            <img src="assets/images/somelia_sheep_icon.webp" alt="SOMELIA" class="w-9 h-9 object-contain" width="36" height="36" loading="lazy">
             <span class="font-serif font-bold text-2xl text-white tracking-wider">SOMELIA</span>
           </div>
           <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
@@ -969,10 +968,7 @@
   <script src="js/mobile-nav.js" defer></script>
   <script src="js/media-handler.js" defer></script>
 
-  <!-- ================= 2. CDN СКРИПТ TYPED.JS (Swiper та Fancybox підвантажуються ліниво в app.js) ================= -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
-
-  <!-- ================= 3. ВЛАСНИЙ СКРИПТ ІНІЦІАЛІЗАЦІЇ ПЛАГІНІВ • ЛР №10 ================= -->
+  <!-- ================= 2. ВЛАСНИЙ СКРИПТ (Typed.js, Swiper, Fancybox підвантажуються ліниво) ================= -->
   <script src="app.js" defer></script>
 </body>
 </html>
