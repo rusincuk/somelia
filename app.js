@@ -2,18 +2,45 @@
  * =============================================================================
  * SOMELIA — Скрипт ініціалізації зовнішніх динамічних JS-бібліотек
  * Лабораторна робота №10: Інтеграція динамічних медіакомпонентів та JS-бібліотек
- * Архітектура: Vanilla JS (без jQuery), запуск після настання події DOMContentLoaded
- * Бібліотеки: Swiper.js v11, Fancybox v5, Typed.js
+ * Архітектура: Vanilla JS (без jQuery), Typed.js одразу + ліниве підвантаження
+ * Fancybox v5 та Swiper.js v11 при наближенні до секції (IntersectionObserver)
  * =============================================================================
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-  console.log('[SOMELIA Plugins]: Ініціалізація зовнішніх медіакомпонентів...');
+  var loadedStyles = {};
+  var loadedScripts = {};
+
+  function loadStyleOnce(href) {
+    if (loadedStyles[href]) return loadedStyles[href];
+    loadedStyles[href] = new Promise(function (resolve, reject) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.onload = resolve;
+      link.onerror = reject;
+      document.head.appendChild(link);
+    });
+    return loadedStyles[href];
+  }
+
+  function loadScriptOnce(src) {
+    if (loadedScripts[src]) return loadedScripts[src];
+    loadedScripts[src] = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.body.appendChild(script);
+    });
+    return loadedScripts[src];
+  }
 
   // ===========================================================================
   // 1. ІНІЦІАЛІЗАЦІЯ TYPED.JS (Динамічний ефект друку слоганів у Hero)
   // ===========================================================================
-  const typedTarget = document.getElementById('typed-somelia');
+  var typedTarget = document.getElementById('typed-somelia');
   if (typedTarget && typeof Typed !== 'undefined') {
     typedTarget.textContent = '';
     new Typed('#typed-somelia', {
@@ -23,101 +50,158 @@ document.addEventListener('DOMContentLoaded', function () {
         'українських локальних теруарів.',
         'вишуканого гастрономічного задоволення.'
       ],
-      typeSpeed: 55,       // Швидкість друку символу (мс)
-      backSpeed: 30,       // Швидкість стирання символу (мс)
-      backDelay: 2000,     // Затримка перед стиранням (мс)
-      startDelay: 400,     // Затримка перед стартом першого циклу
-      loop: true,          // Нескінченне зациклення ефекту
-      showCursor: true,    // Відображення мерехтливого курсора
-      cursorChar: '|'      // Акуратний класичний курсор друку замість емодзі
+      typeSpeed: 55,
+      backSpeed: 30,
+      backDelay: 2000,
+      startDelay: 400,
+      loop: true,
+      showCursor: true,
+      cursorChar: '|'
     });
-    console.log('[SOMELIA]: Typed.js успішно ініціалізовано');
   }
 
   // ===========================================================================
-  // 2. ІНІЦІАЛІЗАЦІЯ FANCYBOX V5 (Преміальна модальна галерея)
+  // 2. ЛІНИВЕ ПІДВАНТАЖЕННЯ FANCYBOX V5 (Модальна галерея + QR)
   // ===========================================================================
-  if (typeof Fancybox !== 'undefined') {
-    // Зв'язування з дата-атрибутом data-fancybox="somelia-gallery"
-    Fancybox.bind('[data-fancybox="somelia-gallery"]', {
-      // Ефект переходу між фотографіями
-      Carousel: {
-        transition: 'fade',
-        friction: 0.8
-      },
-      // Налаштування масштабування зображень (Panzoom)
-      Images: {
-        zoom: true,
-        Panzoom: {
-          maxScale: 3 // Максимальний 3-кратний зум для деталізації винних етикеток та сирів
-        }
-      },
-      // Верхня панель інструментів модального вікна
-      Toolbar: {
-        display: {
-          left: ['infobar'],
-          middle: ['zoomIn', 'zoomOut', 'toggle1to1', 'rotateCCW', 'rotateCW'],
-          right: ['slideshow', 'thumbs', 'close']
-        }
-      },
-      // Анімація відкриття та закриття
-      showClass: 'fancybox-fadeIn',
-      hideClass: 'fancybox-fadeOut'
-    });
-    console.log('[SOMELIA]: Fancybox v5 успішно зв\'язано з галереєю');
-  }
+  var fancyboxPromise = null;
+  var fancyboxBound = false;
 
-  // ===========================================================================
-  // 3. ІНІЦІАЛІЗАЦІЯ SWIPER.JS V11 (Сенсорний слайдер відгуків сомельє)
-  // ===========================================================================
-  const swiperTarget = document.querySelector('.reviews-swiper');
-  if (swiperTarget && typeof Swiper !== 'undefined') {
-    const reviewsSwiper = new Swiper('.reviews-swiper', {
-      // Базові інженерні параметри
-      loop: true,                 // Нескінченна кругова карусель
-      speed: 700,                 // Швидкість переходу між слайдами (мс)
-      spaceBetween: 25,           // Відступ між картками відгуків (px)
-      grabCursor: true,           // Вигляд курсору у вигляді «долоньки» для свайпу
-      
-      // Автоматичне прогортання з інженерним стандартом зупинки
-      autoplay: {
-        delay: 3500,              // Час демонстрації одного слайда (3.5 секунди)
-        disableOnInteraction: false, // Не вимикати автоплей після ручного свайпу
-        pauseOnMouseEnter: true   // Зупинка автоплею при наведенні курсору (UX Best Practice)
-      },
+  function ensureFancybox() {
+    if (fancyboxBound && typeof Fancybox !== 'undefined') {
+      return Promise.resolve();
+    }
+    if (fancyboxPromise) return fancyboxPromise;
 
-      // Пагінація (крапки внизу)
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,          // Можливість переходу по кліку на крапку
-        dynamicBullets: true      // Динамічне зменшення крапок для красивого відображення
-      },
-
-      // Навігаційні кнопки-стрілки
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev'
-      },
-
-      // Адаптивні брейкпоінти (Mobile First підхід)
-      breakpoints: {
-        // Смартфони (від 320px) — 1 слайд
-        320: {
-          slidesPerView: 1,
-          spaceBetween: 16
-        },
-        // Планшети (від 768px) — 2 слайди одночасно
-        768: {
-          slidesPerView: 2,
-          spaceBetween: 20
-        },
-        // Десктопи та ноутбуки (від 1024px) — 3 слайди одночасно
-        1024: {
-          slidesPerView: 3,
-          spaceBetween: 24
-        }
+    fancyboxPromise = Promise.all([
+      loadStyleOnce('https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css'),
+      loadScriptOnce('https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js')
+    ]).then(function () {
+      if (typeof Fancybox !== 'undefined' && !fancyboxBound) {
+        Fancybox.bind('[data-fancybox="somelia-gallery"]', {
+          Carousel: {
+            transition: 'fade',
+            friction: 0.8
+          },
+          Images: {
+            zoom: true,
+            Panzoom: {
+              maxScale: 3
+            }
+          },
+          Toolbar: {
+            display: {
+              left: ['infobar'],
+              middle: ['zoomIn', 'zoomOut', 'toggle1to1', 'rotateCCW', 'rotateCW'],
+              right: ['slideshow', 'thumbs', 'close']
+            }
+          },
+          showClass: 'fancybox-fadeIn',
+          hideClass: 'fancybox-fadeOut'
+        });
+        Fancybox.bind('[data-fancybox="somelia-qr"]', {});
+        fancyboxBound = true;
       }
     });
-    console.log('[SOMELIA]: Swiper v11 успішно ініціалізовано');
+
+    return fancyboxPromise;
+  }
+
+  // Delegated fallback: якщо користувач клікнув до того, як секція підвантажилась
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[data-fancybox]') : null;
+    if (!link || (fancyboxBound && typeof Fancybox !== 'undefined')) return;
+
+    e.preventDefault();
+    ensureFancybox().then(function () {
+      if (typeof Fancybox !== 'undefined') {
+        link.click();
+      }
+    });
+  });
+
+  // ===========================================================================
+  // 3. ЛІНИВЕ ПІДВАНТАЖЕННЯ SWIPER.JS V11 (Слайдер відгуків сомельє)
+  // ===========================================================================
+  var swiperPromise = null;
+  var swiperInstance = null;
+
+  function ensureSwiper() {
+    if (swiperInstance) return Promise.resolve(swiperInstance);
+    if (swiperPromise) return swiperPromise;
+
+    var swiperTarget = document.querySelector('.reviews-swiper');
+    if (!swiperTarget) return Promise.resolve(null);
+
+    swiperPromise = Promise.all([
+      loadStyleOnce('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css'),
+      loadScriptOnce('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js')
+    ]).then(function () {
+      if (typeof Swiper !== 'undefined' && !swiperInstance) {
+        swiperInstance = new Swiper('.reviews-swiper', {
+          loop: true,
+          speed: 700,
+          spaceBetween: 25,
+          grabCursor: true,
+          autoplay: {
+            delay: 3500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true
+          },
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+            dynamicBullets: true
+          },
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev'
+          },
+          breakpoints: {
+            320: {
+              slidesPerView: 1,
+              spaceBetween: 16
+            },
+            768: {
+              slidesPerView: 2,
+              spaceBetween: 20
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 24
+            }
+          }
+        });
+      }
+      return swiperInstance;
+    });
+
+    return swiperPromise;
+  }
+
+  // ===========================================================================
+  // 4. INTERSECTION OBSERVER (Завантаження за ~400px до появи секції)
+  // ===========================================================================
+  var gallerySection = document.getElementById('gallery');
+  var reviewsSection = document.getElementById('reviews') || document.querySelector('.reviews-swiper');
+
+  if ('IntersectionObserver' in window) {
+    var pluginObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        if (entry.target === gallerySection) {
+          ensureFancybox();
+          observer.unobserve(entry.target);
+        } else if (entry.target === reviewsSection) {
+          ensureSwiper();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '400px 0px' });
+
+    if (gallerySection) pluginObserver.observe(gallerySection);
+    if (reviewsSection) pluginObserver.observe(reviewsSection);
+  } else {
+    if (gallerySection) ensureFancybox();
+    if (reviewsSection) ensureSwiper();
   }
 });

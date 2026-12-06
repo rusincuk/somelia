@@ -32,9 +32,40 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initYouTubePlayer);
-  } else {
+  function initGoogleMapFacade() {
+    var btn = document.getElementById('loadGoogleMapBtn');
+    var container = document.getElementById('mapContainer');
+    var facade = document.getElementById('mapFacade');
+    if (!btn || !container) return;
+
+    btn.addEventListener('click', function() {
+      if (document.getElementById('googleMapFrame')) return;
+
+      var mapSrc = btn.getAttribute('data-map-src');
+      if (!mapSrc) return;
+
+      var iframe = document.createElement('iframe');
+      iframe.id = 'googleMapFrame';
+      iframe.src = mapSrc;
+      iframe.title = 'Інтерактивна Google-карта розташування дегустаційного залу SOMELIA (Київ, вул. Спаська, 12)';
+      iframe.className = 'w-full h-full border-0 block';
+      iframe.style.minHeight = '420px';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allowFullscreen = true;
+
+      container.appendChild(iframe);
+      if (facade) facade.remove();
+    });
+  }
+
+  function initMediaHandlers() {
     initYouTubePlayer();
+    initGoogleMapFacade();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMediaHandlers);
+  } else {
+    initMediaHandlers();
   }
 })();
