@@ -2,7 +2,7 @@
  * =============================================================================
  * SOMELIA — Скрипт ініціалізації зовнішніх динамічних JS-бібліотек
  * Лабораторна робота №10: Інтеграція динамічних медіакомпонентів та JS-бібліотек
- * Архітектура: Vanilla JS (без jQuery), Typed.js одразу + ліниве підвантаження
+ * Архітектура: Vanilla JS (без jQuery), відкладений Typed.js + ліниве підвантаження
  * Fancybox v5 та Swiper.js v11 при наближенні до секції (IntersectionObserver)
  * =============================================================================
  */
@@ -38,26 +38,60 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ===========================================================================
-  // 1. ІНІЦІАЛІЗАЦІЯ TYPED.JS (Динамічний ефект друку слоганів у Hero)
+  // 1. ВІДКЛАДЕНИЙ TYPED.JS (не блокує початкове малювання і TBT на телефоні)
   // ===========================================================================
   var typedTarget = document.getElementById('typed-somelia');
-  if (typedTarget && typeof Typed !== 'undefined') {
-    typedTarget.textContent = '';
-    new Typed('#typed-somelia', {
-      strings: [
-        'крафтових сирів та шляхетного вина.',
-        'ідеальних дегустаційних пар.',
-        'українських локальних теруарів.',
-        'вишуканого гастрономічного задоволення.'
-      ],
-      typeSpeed: 55,
-      backSpeed: 30,
-      backDelay: 2000,
-      startDelay: 400,
-      loop: true,
-      showCursor: true,
-      cursorChar: '|'
+  var typedStarted = false;
+  var typedTimer = null;
+  var interactionEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+
+  function startTypedAnimation() {
+    if (typedStarted || !typedTarget) return;
+    typedStarted = true;
+
+    if (typedTimer) {
+      clearTimeout(typedTimer);
+      typedTimer = null;
+    }
+    interactionEvents.forEach(function (evt) {
+      window.removeEventListener(evt, startTypedAnimation, { passive: true });
     });
+
+    loadScriptOnce('https://cdn.jsdelivr.net/npm/typed.js@2.0.12').then(function () {
+      if (typeof Typed === 'undefined') return;
+      typedTarget.textContent = '';
+      new Typed('#typed-somelia', {
+        strings: [
+          'крафтових сирів та шляхетного вина.',
+          'ідеальних дегустаційних пар.',
+          'українських локальних теруарів.',
+          'вишуканого гастрономічного задоволення.'
+        ],
+        typeSpeed: 55,
+        backSpeed: 30,
+        backDelay: 2000,
+        startDelay: 0,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|'
+      });
+    });
+  }
+
+  if (typedTarget) {
+    interactionEvents.forEach(function (evt) {
+      window.addEventListener(evt, startTypedAnimation, { once: true, passive: true });
+    });
+
+    function scheduleTypedFallback() {
+      typedTimer = setTimeout(startTypedAnimation, 3500);
+    }
+
+    if (document.readyState === 'complete') {
+      scheduleTypedFallback();
+    } else {
+      window.addEventListener('load', scheduleTypedFallback, { once: true });
+    }
   }
 
   // ===========================================================================
