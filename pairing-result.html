@@ -6,6 +6,16 @@
   <meta name="description" content="Результат підбору пари SOMELIA: Гуцульський овечий сир та Одеський Чорний. Match Score 96%.">
   <title>SOMELIA — Результат підбору | Ідеальна пара знайдена (96% Match)</title>
 
+  <!-- Favicon, Canonical & Open Graph -->
+  <link rel="icon" type="image/png" href="assets/images/somelia_sheep_icon.png">
+  <link rel="canonical" href="https://rusincuk.github.io/somelia/pairing-result.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SOMELIA — Результат підбору | Ідеальна пара знайдена">
+  <meta property="og:description" content="Персональний Match Score підбору українського крафтового сиру та вина на платформі SOMELIA.">
+  <meta property="og:image" content="https://rusincuk.github.io/somelia/assets/images/hero_wine_cheese.webp">
+  <meta property="og:url" content="https://rusincuk.github.io/somelia/pairing-result.html">
+  <meta name="theme-color" content="#27382F">
+
   <!-- Google Fonts: Playfair Display & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +23,6 @@
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/mobile-nav.js"></script>
 </head>
 <body>
 
@@ -91,13 +100,13 @@
           <!-- Score Banner -->
           <div class="result-score-banner">
             <div class="score-circle-lg">
-              <span class="score-circle-num">96%</span>
+              <span id="result-score-num" class="score-circle-num">96%</span>
               <span class="score-circle-label">Match</span>
             </div>
             <div>
               <span class="eyebrow-gold">РЕЗУЛЬТАТ ПІДБОРУ</span>
               <h1 class="page-header-title" style="color:#FFF; text-align:left; font-size:2.4rem;">Ідеальна пара знайдена!</h1>
-              <p style="color:var(--color-text-light-muted); font-size:1rem;">Match Score вгадав ваш смак: таніни вина бездоганно врівноважують овечий полонинський сир.</p>
+              <p id="result-summary" style="color:var(--color-text-light-muted); font-size:1rem;">Match Score вгадав ваш смак: таніни вина бездоганно врівноважують овечий полонинський сир.</p>
             </div>
           </div>
 
@@ -105,12 +114,12 @@
           <div class="result-pair-duo">
             <!-- Cheese Card -->
             <div class="pair-duo-card">
-              <img src="assets/images/cheese_hutsul.png" alt="Гуцульський овечий сир" class="pair-duo-img">
+              <img id="result-cheese-img" src="assets/images/cheese_hutsul.png" alt="Гуцульський овечий сир" class="pair-duo-img">
               <div class="pair-duo-content">
                 <span class="badge-ivory" style="margin-bottom:6px;">Крафтовий сир</span>
-                <h3 style="font-family:var(--font-serif); font-size:1.3rem; color:#FFF; margin-bottom:4px;">Гуцульський овечий</h3>
-                <p style="font-size:0.85rem; color:var(--color-text-light-muted); margin-bottom:10px;">Карпати • Витриманий 18 міс. • Горіховий, пряний профіль.</p>
-                <a href="product-card.html" class="btn btn-outline-light" style="width:100%; font-size:0.85rem; padding:6px 12px;">Картка сиру →</a>
+                <h3 id="result-cheese-name" style="font-family:var(--font-serif); font-size:1.3rem; color:#FFF; margin-bottom:4px;">Гуцульський овечий</h3>
+                <p id="result-cheese-meta" style="font-size:0.85rem; color:var(--color-text-light-muted); margin-bottom:10px;">Карпати • Витриманий 18 міс. • Горіховий, пряний профіль.</p>
+                <a id="result-cheese-link" href="product-card.html" class="btn btn-outline-light" style="width:100%; font-size:0.85rem; padding:6px 12px;">Картка сиру →</a>
               </div>
             </div>
 
@@ -119,12 +128,12 @@
 
             <!-- Wine Card -->
             <div class="pair-duo-card">
-              <img src="assets/images/pairing_3.png" alt="Одеський Чорний вино" class="pair-duo-img">
+              <img id="result-wine-img" src="assets/images/pairing_3.png" alt="Одеський Чорний вино" class="pair-duo-img">
               <div class="pair-duo-content">
                 <span class="badge-amber" style="margin-bottom:6px;">Крафтове вино</span>
-                <h3 style="font-family:var(--font-serif); font-size:1.3rem; color:#FFF; margin-bottom:4px;">Одеський Чорний 2021</h3>
-                <p style="font-size:0.85rem; color:var(--color-text-light-muted); margin-bottom:10px;">Придунав'я • Червоне сухе • Чорнослив, шоколад, дуб.</p>
-                <a href="wine-catalog.html" class="btn btn-outline-light" style="width:100%; font-size:0.85rem; padding:6px 12px;">Винний каталог →</a>
+                <h3 id="result-wine-name" style="font-family:var(--font-serif); font-size:1.3rem; color:#FFF; margin-bottom:4px;">Одеський Чорний 2021</h3>
+                <p id="result-wine-meta" style="font-size:0.85rem; color:var(--color-text-light-muted); margin-bottom:10px;">Придунав'я • Червоне сухе • Чорнослив, шоколад, дуб.</p>
+                <a id="result-wine-link" href="wine-catalog.html" class="btn btn-outline-light" style="width:100%; font-size:0.85rem; padding:6px 12px;">Винний каталог →</a>
               </div>
             </div>
           </div>
@@ -135,22 +144,22 @@
             <div class="breakdown-list">
               <div class="breakdown-item">
                 <span class="breakdown-badge">50% Баланс смаку</span>
-                <span>Таніни вина зрізають жирність сиру, а горіхові ноти підкреслюють дубові відтінки витримки пляшки.</span>
+                <span id="result-breakdown-taste">Таніни вина зрізають жирність сиру, а горіхові ноти підкреслюють дубові відтінки витримки пляшки.</span>
               </div>
               <div class="breakdown-item">
                 <span class="breakdown-badge">30% Текстура</span>
-                <span>Твердий сир з гірських полонин тримає удар насиченого червоного вина, створюючи тривалий оксамитовий післясмак.</span>
+                <span id="result-breakdown-texture">Твердий сир з гірських полонин тримає удар насиченого червоного вина, створюючи тривалий оксамитовий післясмак.</span>
               </div>
               <div class="breakdown-item">
                 <span class="breakdown-badge">20% Терруар</span>
-                <span>Контраст гірського карпатського різнотрав'я та південного бессарабського сонця об'єднує дві протилежності в єдину гармонію.</span>
+                <span id="result-breakdown-terroir">Контраст гірського карпатського різнотрав'я та південного бессарабського сонця об'єднує дві протилежності в єдину гармонію.</span>
               </div>
             </div>
           </div>
 
           <!-- Actions -->
           <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
-            <a href="favorites.html" class="btn btn-gold">Зберегти в Обрані ⭐</a>
+            <a id="result-save-fav-btn" href="favorites.html" class="btn btn-gold">Зберегти в Обрані ⭐</a>
             <a href="pairing-wizard.html" class="btn btn-outline-light">Підібрати іншу пару ↺</a>
             <a href="cheese-catalog.html" class="btn btn-outline-light">Всі сири каталогу</a>
           </div>
@@ -213,8 +222,10 @@
   </footer>
 
 
-  <!-- Universal Mobile Navigation Script -->
-  <script src="js/mobile-nav.js"></script>
+  <!-- Universal Mobile Navigation & Pairing Result Scripts -->
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/pairing-engine.js" defer></script>
+  <script src="js/pairing-result.js" defer></script>
 </body>
 </html>
 
